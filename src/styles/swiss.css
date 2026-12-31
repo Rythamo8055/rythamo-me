@@ -361,6 +361,14 @@ button {
   justify-content: center;
   align-items: center;
   padding: 12px 0;
+  width: 100%;
+}
+
+.seated-wrap-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .seated-img {
@@ -370,6 +378,7 @@ button {
   mix-blend-mode: multiply;
   filter: brightness(1.06) contrast(1.08);
   display: block;
+  margin-inline: auto;
 }
 
 :root[data-theme="dark"] .seated-wrap-inner {
@@ -749,8 +758,19 @@ button {
   text-decoration: underline;
 }
 
-/* ---- Responsive ---- */
 @media (max-width: 960px) {
+  .top-row {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+
+  .studio-cell {
+    display: none;
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 760px) {
   .top-row {
     grid-template-columns: 1fr auto;
     gap: 14px;
