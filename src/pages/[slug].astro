@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SwissSpecimen from '../components/SwissSpecimen.astro';
+import { getTeamMembers, type TeamMember } from '../lib/team';
+
+export function getStaticPaths() {
+  return getTeamMembers().map((member) => ({
+    params: { slug: member.slug },
+    props: { member },
+  }));
+}
+
+interface Props {
+  member: TeamMember;
+}
+
+const { member } = Astro.props;
+---
+<BaseLayout member={member} canonicalPath={`/${member.slug}/`}>
+  <SwissSpecimen member={member} />
+</BaseLayout>

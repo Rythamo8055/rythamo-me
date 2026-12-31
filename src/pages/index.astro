@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SwissSpecimen from '../components/SwissSpecimen.astro';
+import { getPrimaryMember } from '../lib/team';
+
+const member = getPrimaryMember();
+---
+<BaseLayout member={member} canonicalPath="/">
+  <SwissSpecimen member={member} />
+</BaseLayout>

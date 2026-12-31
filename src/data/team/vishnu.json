@@ -1,0 +1,200 @@
+{
+  "slug": "vishnu",
+  "isPrimary": true,
+  "name": "Vishnu Vardhan M",
+  "shortName": "Vishnu V. M",
+  "handle": "Rythamo8055",
+  "aliases": ["Rythamo", "Rythamo8055", "Ry"],
+  "role": "Founder and Software Engineer",
+  "studio": {
+    "name": "Rythamo Studio",
+    "domain": "rythamo.com",
+    "url": "https://rythamo.com/",
+    "deckUrl": "https://rythamo.com/rythamo-studio-capability-deck.pdf"
+  },
+  "location": {
+    "region": "Andhra Pradesh",
+    "country": "IN",
+    "nationality": "Indian"
+  },
+  "alumniOf": "Malla Reddy Engineering College",
+  "email": "vishnuvardhanthe8055@gmail.com",
+  "primaryCta": {
+    "label": "Book a 15-min audit",
+    "mobileLabel": "Book audit",
+    "subject": "15-Min Audit Request"
+  },
+  "secondaryCta": {
+    "label": "Contact Vishnu",
+    "subject": "Project or Audit Inquiry"
+  },
+  "spec": {
+    "focus": "AI agent security, LLM cost cuts & self-hosted apps",
+    "stack": "TS · Flutter · C · Rust",
+    "method": "Audit · Cut · Ship"
+  },
+  "hero": {
+    "kicker": "What up · Rythamo8055",
+    "statValue": "5 PRs",
+    "statLabel": "active",
+    "statSub": "AI-agent & MCP security patches",
+    "statPercent": 82,
+    "headlineTop": "CUT IT",
+    "headlineBottom": "SHIP IT",
+    "subtitle": "I help teams cut LLM token burn, leave monthly SaaS rent behind, and ship Flutter apps and small C / Rust tools they own outright.",
+    "avatar": "/assets/vishnu-editorial-avatar.jpg",
+    "seatedIllustration": "/assets/vishnu-editorial-seated.jpg",
+    "railLeftLabel": "Shipped Software",
+    "railLeftValue": "4 Play Store · 3 Systems",
+    "railSteps": ["Audit", "Cut", "Ship"]
+  },
+  "disambiguation": "Software engineer from Andhra Pradesh, India and founder of Rythamo Studio (rythamo.com), unrelated to Rythmo Studio (interior design), Rythmos Recording Studio (audio), or Rytham Digital Studio (photography).",
+  "sameAs": [
+    "https://rythamo.com/",
+    "https://github.com/Rythamo8055",
+    "https://www.linkedin.com/in/vishnu-vardhan8055/",
+    "https://peerlist.io/rythamo",
+    "https://news.ycombinator.com/user?id=Rythamo"
+  ],
+  "knowsAbout": [
+    "AI Agent Security",
+    "Model Context Protocol (MCP)",
+    "LLM Cost Optimization",
+    "Self-Hosted Infrastructure",
+    "Flutter",
+    "Android",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "C",
+    "Rust"
+  ],
+  "prs": [
+    {
+      "repo": "aaif-goose/goose",
+      "desc": "Fix contributed for issue #14651",
+      "tag": "PR #14659",
+      "url": "https://github.com/aaif-goose/goose/pull/14659"
+    },
+    {
+      "repo": "stigmer/stigmer",
+      "desc": "Pre-send secret redaction hook (fixes #4346)",
+      "tag": "PR #4399",
+      "url": "https://github.com/stigmer/stigmer/pull/4399"
+    },
+    {
+      "repo": "mcp-use/mcp-use",
+      "desc": "Token and agent tooling patch",
+      "tag": "PR #3377",
+      "url": "https://github.com/mcp-use/mcp-use/pull/3377"
+    },
+    {
+      "repo": "AgentWorkforce/relay",
+      "desc": "Agent security patch submitted to relay",
+      "tag": "PR #2621",
+      "url": "https://github.com/AgentWorkforce/relay/pull/2621"
+    },
+    {
+      "repo": "Pomerado/pomerado",
+      "desc": "Agent security and token-cost patch",
+      "tag": "PR #1551",
+      "url": "https://github.com/Pomerado/pomerado/pull/1551"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Rythamo Studio",
+      "desc": "Agent security audits, LLM cost cuts, self-hosted ops",
+      "tag": "rythamo.com",
+      "cat": "studio",
+      "url": "https://rythamo.com/"
+    },
+    {
+      "name": "Think Tank Academy",
+      "desc": "Client Flutter app published on Google Play",
+      "tag": "Play Store",
+      "cat": "app",
+      "url": "https://rythamo.com/"
+    },
+    {
+      "name": "Rythamo Day",
+      "desc": "Offline wellness journal with mood tracking",
+      "tag": "Play Store",
+      "cat": "app",
+      "url": "https://play.google.com/store/apps/details?id=com.rythamo.journal.journal_app"
+    },
+    {
+      "name": "NewsGram · Ramannapalli",
+      "desc": "Local community news Android app",
+      "tag": "Play Store",
+      "cat": "app",
+      "url": "https://play.google.com/store/apps/details?id=cc.rythamo.newsgram"
+    },
+    {
+      "name": "Zyro",
+      "desc": "Offline habit tracker and task manager",
+      "tag": "Play Store",
+      "cat": "app",
+      "url": "https://play.google.com/store/apps/details?id=com.pavanabharath.zyro"
+    },
+    {
+      "name": "Ryth Browser",
+      "desc": "Sub-100KB Linux browser shell (C, GTK3)",
+      "tag": "GitHub",
+      "cat": "system",
+      "url": "https://github.com/Rythamo8055/ryth-browser"
+    },
+    {
+      "name": "1MB Arcade",
+      "desc": "100 arcade games in one 848 KB binary",
+      "tag": "GitHub",
+      "cat": "system",
+      "url": "https://github.com/Rythamo8055/1mb-arcade"
+    },
+    {
+      "name": "File Janitor",
+      "desc": "Offline duplicate finder using BLAKE3 (Rust/Tauri)",
+      "tag": "GitHub",
+      "cat": "system",
+      "url": "https://github.com/Rythamo8055/file-janitor"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Why 100 games fit in 848 KB",
+      "desc": "Constraints, shared cores, and procedural assets.",
+      "meta": "6 min read",
+      "url": "/blog/why-100-games-fit-in-848kb.html"
+    },
+    {
+      "title": "The eval gate that blocks bad agents",
+      "desc": "CI gates for catching agent regressions before merge.",
+      "meta": "7 min read",
+      "url": "/blog/the-eval-gate.html"
+    },
+    {
+      "title": "Motion is part of the system",
+      "desc": "Using movement to explain interface state.",
+      "meta": "5 min read",
+      "url": "/blog/motion-is-part-of-the-system.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Who is Vishnu Vardhan M (Rythamo)?",
+      "a": "Vishnu Vardhan M (Rythamo8055) is a software engineer from Andhra Pradesh, India and the founder of Rythamo Studio (rythamo.com). He audits AI agent security and LLM token burn, builds self-hosted ops stacks on client-owned accounts, ships Flutter and Android apps to Google Play, and writes small C and Rust desktop tools."
+    },
+    {
+      "q": "Is Rythamo Studio related to Rythmo Studio or Rythmos Recording Studio?",
+      "a": "No. Rythamo Studio (rythamo.com) is a software and app engineering studio. It is unrelated to Rythmo Studio (interior design), Rythmos Recording Studio (audio), or Rytham Digital Studio (photography)."
+    },
+    {
+      "q": "What does Rythamo Studio work on?",
+      "a": "AI agent security audits, LLM token cost cuts, migrations from monthly SaaS rent to self-hosted accounts clients own, Flutter and Android apps published to Google Play, and fast Next.js or Astro web builds."
+    },
+    {
+      "q": "How do I start a project or audit?",
+      "a": "Email vishnuvardhanthe8055@gmail.com with a repository link, an app brief, or a billing screenshot. You can also review the Capability Deck at rythamo.com/rythamo-studio-capability-deck.pdf."
+    }
+  ]
+}

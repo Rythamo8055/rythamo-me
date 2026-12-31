@@ -1,0 +1,211 @@
+---
+import type { TeamMember } from '../lib/team';
+
+interface Props {
+  member: TeamMember;
+}
+
+const { member } = Astro.props;
+const mailPrimary = `mailto:${member.email}?subject=${encodeURIComponent(member.primaryCta.subject)}`;
+const mailSecondary = `mailto:${member.email}?subject=${encodeURIComponent(member.secondaryCta.subject)}`;
+const appCount = member.projects.filter((p) => p.cat === 'app').length;
+const sysCount = member.projects.filter((p) => p.cat === 'system').length;
+const studioCount = member.projects.filter((p) => p.cat === 'studio').length;
+---
+<div class="sheet">
+  <header class="top-row">
+    <div class="brand-id">
+      <div class="avatar-wrap">
+        <img class="avatar" src={member.hero.avatar} alt={member.name} width="56" height="56" />
+      </div>
+      <span class="brand-name"><span class="name-full">{member.name}</span><span class="name-short">{member.shortName}</span></span>
+    </div>
+
+    <div class="studio-cell">
+      <a class="studio-mark" href={member.studio.url} rel="me noopener">
+        <svg viewBox="0 0 440 440" fill="currentColor" aria-hidden="true">
+          <path d="M160.2 59.8L160.2 262.3L160.8 269.2L162.5 271.3L165.7 272.4L174.2 272.8L182.8 272.4L186 271.3L187.7 269.2L188.3 263.7L188.3 61.3L187.7 54.3L186 52.2L182.8 51.1L174.2 50.7L165.7 51.1L162.5 52.2L160.8 54.3Z"/>
+          <path d="M82.7 72.8L268.2 73.7L275.9 74.8L279.9 75.9L283.3 77.2L288.8 80.6L291 82.5L293.6 85.3L295.6 88.5L296.9 91L298.8 96.7L299.7 104L299.4 110.5L297.8 118L295.1 124.9L292.8 128.6L287.7 134L279.9 140L270.2 145.5L258.8 150.5L246.1 154.9L232.4 158.7L217.8 161.8L196.1 165.3L176.4 167.4L171.9 168.2L168.9 169.8L166.4 172.1L164.6 174.9L163.5 178.1L163.4 181.5L164.1 184.8L165.6 187.9L167.9 190.4L170.8 192.2L174 193.3L177.4 193.4L191.3 192.2L214.5 189.2L235.1 185.3L252.8 180.9L269.5 175.2L283.1 169.3L288.6 166.4L295.5 162.2L305.1 154.9L309.4 150.9L313.4 146.6L315.8 143.5L319.1 138.1L322.1 131.8L323.9 126.8L325.7 120L326.8 113L327.2 105.8L327.1 100.4L326.2 93.2L324.9 87.8L323.2 82.6L321 77.4L318.2 72.5L314.8 67.7L310.8 63.3L306.3 59.3L301.2 55.8L295.6 52.7L289.6 50.2L283.1 48.3L276.1 47L271.3 46.5L263.7 46.2L84.1 46.8L77.6 47.4L75.7 49L74.6 52L74.3 59.8L74.6 67.7L75.7 70.7L77.6 72.3Z"/>
+          <path d="M175.8 193.5L188 194.2L201.8 195.9L213.1 197.9L225.5 201.1L235.3 204.4L244.2 208.4L252.2 213L259.1 218.1L263.2 221.9L266.7 225.9L269.9 230.3L272.5 234.9L289.6 277.2L300 299.3L301.6 302L303.9 304.2L306.6 305.7L309.6 306.5L312.7 306.4L315.7 305.6L318.4 304L320.6 301.7L322.1 299L322.9 296L322.8 292.9L322 289.9L313.6 267.3L298.3 228.9L295.8 223.2L291.7 216.2L287 209.7L281.8 203.7L274.4 197L266.4 191.2L255.9 185.2L244.7 180.2L232.9 176.1L220.6 172.9L207.8 170.5L192.5 168.6L176.9 167.5L173.5 167.8L170.3 168.9L167.5 170.9L165.3 173.5L163.9 176.6L163.3 179.9L163.6 183.3L164.8 186.5L166.7 189.3L169.3 191.4L172.4 192.9Z"/>
+          <path d="M350.1 149.2L326.6 222.3L316.2 252.7L308.3 273.9L300.1 294.9L291.4 315.1L282.3 334.4L274.1 349.9L268.5 357.2L262.7 363L255.9 367.7L250 370.4L245.8 371.5L241.7 372.1L236.9 372L233 371.4L229.2 370.2L225.6 368.5L215.9 361.7L213.5 361.6L210.9 363.1L205.6 368.5L200.8 374.4L199.7 377.2L200.1 379.6L203.4 383.2L206.8 386.2L211.8 389.6L215.7 391.8L223.9 395.3L231.2 397.1L238.6 397.8L246.1 397.6L253.7 396.3L261.1 394L267 391.5L274 387.4L280.8 382.3L285.9 377.6L291.9 370.8L296.3 364.7L299.1 360.3L304.9 349.3L314.7 329.2L324 308.3L332.7 286.9L343.2 259L351.9 234.3L376.9 157.7L378 152.3L377 149.8L374.3 147.7L366.3 144.8L358.1 142.5L354.7 142.6L352.4 144.1Z"/>
+        </svg>
+        <div>
+          <strong>{member.studio.name}</strong>
+          <span>&gt;_ {member.studio.domain}</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="top-actions">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      <a class="cta-btn nav-cta" href={mailPrimary}><span class="cta-full">{member.primaryCta.label}</span><span class="cta-short">{member.primaryCta.mobileLabel}</span> &rarr;</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="spec-row">
+      <div class="spec-cell">
+        <span class="meta-k">Focus</span>
+        <span class="meta-v">{member.spec.focus}</span>
+      </div>
+      <div class="spec-cell">
+        <span class="meta-k">Stack</span>
+        <span class="meta-v">{member.spec.stack}</span>
+      </div>
+      <div class="spec-cell">
+        <span class="meta-k">Method</span>
+        <span class="meta-v">{member.spec.method}</span>
+      </div>
+    </div>
+
+    <section class="hero-grid" aria-label="Introduction">
+      <div class="hero-left">
+        <span class="whatup">{member.hero.kicker}</span>
+        <div class="seated-wrap">
+          <div class="seated-wrap-inner">
+            <img
+              class="seated-img"
+              src={member.hero.seatedIllustration}
+              alt={`${member.name} editorial illustration`}
+              width="440"
+              height="440"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stat-box">
+          <div class="stat-top">
+            {member.hero.statValue}<span>{member.hero.statLabel}</span>
+          </div>
+          <div class="stat-track">
+            <div class="stat-fill" style={`width: ${member.hero.statPercent}%`}></div>
+          </div>
+          <div class="stat-sub">{member.hero.statSub}</div>
+        </div>
+
+        <div>
+          <h1 class="display-h1">
+            {member.hero.headlineTop}<br />
+            <span class="accent-line">{member.hero.headlineBottom}</span>
+          </h1>
+          <p class="display-sub">{member.hero.subtitle}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rail-row">
+      <div>
+        <span class="meta-k">{member.hero.railLeftLabel}</span>
+        <span class="meta-v">{member.hero.railLeftValue}</span>
+      </div>
+      <div class="slider-group" aria-hidden="true">
+        <span>{member.hero.railSteps[0]}</span>
+        <div class="slider-seg"><span class="slider-dot"></span></div>
+        <span>{member.hero.railSteps[1]}</span>
+        <div class="slider-seg"><span class="slider-dot p2"></span></div>
+        <span>{member.hero.railSteps[2]}</span>
+        <div class="slider-seg"><span class="slider-dot p3"></span></div>
+      </div>
+      <a class="cta-btn" href={mailSecondary}>{member.secondaryCta.label} &rarr;</a>
+    </div>
+
+    <section class="sec-grid" id="oss">
+      <div class="sec-label">
+        <span class="meta-k">01 · Verified OSS</span>
+        <h2>Agent PRs</h2>
+      </div>
+      <div class="sec-content">
+        {member.prs.map((pr) => (
+          <a class="row-item" href={pr.url} target="_blank" rel="noopener">
+            <strong>{pr.repo}</strong>
+            <span class="desc">{pr.desc}</span>
+            <span class="tag">{pr.tag} ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec-grid" id="work">
+      <div class="sec-label">
+        <span class="meta-k">02 · Shipped Work</span>
+        <h2>Apps &amp; Tools</h2>
+      </div>
+      <div class="sec-content">
+        <div class="tabs" role="tablist" aria-label="Filter shipped work">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">All<span>{member.projects.length}</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="app">Apps<span>{appCount}</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="system">Systems<span>{sysCount}</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="studio">Studio<span>{studioCount}</span></button>
+        </div>
+        <div id="work-list">
+          {member.projects.map((p) => (
+            <a class="row-item" data-cat={p.cat} href={p.url} target="_blank" rel="noopener">
+              <strong>{p.name}</strong>
+              <span class="desc">{p.desc}</span>
+              <span class="tag">{p.tag} ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-grid" id="writing">
+      <div class="sec-label">
+        <span class="meta-k">03 · Engineering Notes</span>
+        <h2>Writing</h2>
+      </div>
+      <div class="sec-content">
+        {member.notes.map((n) => (
+          <a class="row-item" href={n.url}>
+            <strong>{n.title}</strong>
+            <span class="desc">{n.desc}</span>
+            <span class="tag">{n.meta} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec-grid" id="faq">
+      <div class="sec-label">
+        <span class="meta-k">04 · Answers</span>
+        <h2>Questions</h2>
+      </div>
+      <div class="sec-content">
+        {member.faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div>
+        <span class="meta-k">05 · Direct Line</span>
+        <h3>Send a repo, app brief, or billing screenshot.</h3>
+      </div>
+      <div class="contact-controls">
+        <div class="email-copy">
+          <code id="email-addr">{member.email}</code>
+          <button id="copy-email" type="button" aria-label="Copy email address">Copy</button>
+        </div>
+        <a class="cta-btn" href={mailSecondary}>Write email &nearr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sheet-footer">
+    <span>{member.name} · {member.studio.name}</span>
+    <nav class="footer-links" aria-label="Links">
+      <a href={member.studio.url} target="_blank" rel="me noopener">{member.studio.domain}</a>
+      <a href={`https://github.com/${member.handle}`} target="_blank" rel="me noopener">GitHub</a>
+      <a href="/about">About</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </footer>
+</div>
